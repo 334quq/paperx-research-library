@@ -1,0 +1,29 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE_REF}
+    container_name: paperx-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/app.db}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?GEMINI_API_KEY is required}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite-preview}
+      GEMINI_TIMEOUT: ${GEMINI_TIMEOUT:-30}
+      CROSSREF_MAILTO: ${CROSSREF_MAILTO:?CROSSREF_MAILTO is required}
+      CROSSREF_TIMEOUT: ${CROSSREF_TIMEOUT:-8}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-52428800}
+    volumes:
+      - paperx-data:/data
+    expose:
+      - "8000"
+
+  frontend:
+    image: ${FRONTEND_IMAGE_REF}
+    container_name: paperx-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${VM_HTTP_PORT:-80}:80"
+
+volumes:
+  paperx-data:

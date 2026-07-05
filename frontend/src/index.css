@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/*
+ * ─── Design System ────────────────────────────────────────────────────────────
+ *
+ * PaperX uses a MotherDuck-inspired aesthetic:
+ *   Background  #f4efea  warm cream
+ *   Foreground  #383838  charcoal (text, borders)
+ *   Accent 1    #ffde00  yellow  — primary CTAs, X badge, abstract accent
+ *   Accent 2    #53dbc9  teal    — topic pills
+ *   Accent 3    #6fc2ff  cyan    — selected state, hover highlights
+ *   Accent 4    #ff7169  coral   — errors, blush cheeks
+ *   Muted       #a09890  — placeholder text, disabled labels
+ *
+ * Typography: Space Mono (Google Fonts, loaded in index.html)
+ * Borders:    2px solid #383838  — chunky, flat, no border-radius by default
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+* {
+  font-family: 'Space Mono', monospace;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f4efea;
+  color: #383838;
+}
+
+/* Force Space Mono on form elements (browsers override font-family on inputs) */
+input,
+button,
+textarea,
+select {
+  font-family: 'Space Mono', monospace;
+}
+
+/* ─── Keyframe animations ─────────────────────────────────────── */
+
+/*
+ * float / float-slow
+ *   Idle levitation used on the main workspace character (float)
+ *   and the TopBar logo / RightSideBar bookmark (float-slow).
+ *   float adds a slight tilt to feel more alive.
+ */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+  70% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/*
+ * wiggle
+ *   Played once on mouse-enter (not looped).
+ *   React toggles the class on hover and removes it via onAnimationEnd.
+ */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  15% {
+    transform: rotate(-5deg) translateY(-2px);
+  }
+  30% {
+    transform: rotate(5deg) translateY(-5px);
+  }
+  50% {
+    transform: rotate(-3deg) translateY(-3px);
+  }
+  70% {
+    transform: rotate(3deg) translateY(-1px);
+  }
+  85% {
+    transform: rotate(-1deg) translateY(0);
+  }
+}
+
+/*
+ * twinkle
+ *   Applied to SVG <g> sparkle elements around the paper character.
+ *   Four variants (.anim-twinkle-0..3) have different durations and
+ *   delay offsets so each star pulses independently.
+ *   Requires `transformOrigin` to be set inline to the star's own centre.
+ */
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.3) rotate(90deg);
+    opacity: 0.2;
+  }
+}
+
+/*
+ * bounce-up
+ *   Triggered by .group:hover on a parent element.
+ *   Used on the upload icon inside the drop zone.
+ */
+@keyframes bounce-up {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/*
+ * dot-pop
+ *   Fired on :hover of small square accent elements (colour dots, X badge).
+ *   Plays once (forwards) so the element settles back to normal scale.
+ */
+@keyframes dot-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.6) rotate(45deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/*
+ * blink
+ *   Applied via inline `style` to SVG eye circles in the TopBar logo.
+ *   scaleY squishes the circle to near-zero to simulate an eye closing.
+ *   Requires `transform-box: fill-box` and `transform-origin: center`
+ *   (set inline) so the transform pivots on the circle's own centre.
+ *   Left and right eyes use a small delay offset (80 ms) for realism.
+ */
+@keyframes blink {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  92% {
+    transform: scaleY(0.08);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+/* ─── Animation utility classes ──────────────────────────────── */
+
+.anim-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+.anim-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* wiggle is a one-shot; React removes the class via onAnimationEnd */
+.anim-wiggle {
+  animation: wiggle 0.65s ease-in-out;
+}
+
+/* Staggered twinkle delays so each sparkle pulses at a different phase */
+.anim-twinkle-0 {
+  animation: twinkle 1.8s ease-in-out infinite 0s;
+}
+.anim-twinkle-1 {
+  animation: twinkle 2.2s ease-in-out infinite 0.5s;
+}
+.anim-twinkle-2 {
+  animation: twinkle 1.6s ease-in-out infinite 1s;
+}
+.anim-twinkle-3 {
+  animation: twinkle 2.4s ease-in-out infinite 1.5s;
+}
+
+/* Bounces a child element when the .group parent is hovered */
+.group:hover .anim-group-bounce {
+  animation: bounce-up 0.7s ease-in-out infinite;
+}
+
+/* One-shot pop on hover; `forwards` keeps final scale=1 after the animation */
+.anim-dot-pop:hover {
+  animation: dot-pop 0.35s ease-out forwards;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4efea;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8c0b8;
+}

@@ -1,0 +1,49 @@
+[project]
+name = "PaperX"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "sqlalchemy>=2.0.0",
+    "python-multipart",
+    "pdfminer.six",
+    "httpx",
+    "requests>=2.32.5",
+    "habanero>=2.3.0",
+    "rapidfuzz>=3.14.3",
+    "google-genai>=1.0.0",
+    "python-dotenv>=1.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest",
+    "pre-commit>=3.5.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = ["previous_prototype"]
+
+[tool.ruff.lint]
+
+select = [
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "W",   # pycodestyle warnings
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+  "C4",  # flake8-comprehensions
+  "SIM", # flake8-simplify
+  "N",   # naming check
+]
+
+ignore = [
+  "E501",
+]
+
+per-file-ignores = { "__init__.py" = ["F401"], "tests/**" = ["S101"], "backend/src/schemas/**" = ["N815"] }

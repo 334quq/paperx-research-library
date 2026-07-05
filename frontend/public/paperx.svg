@@ -1,0 +1,29 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Yellow background -->
+  <rect width="512" height="512" fill="#ffde00"/>
+
+  <!-- Paper body -->
+  <rect x="96" y="68" width="320" height="380" fill="white" stroke="#383838" stroke-width="14"/>
+
+  <!-- Dog-ear top-right corner -->
+  <path d="M320 68 L416 164 L320 164 Z" fill="#f4efea" stroke="#383838" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Eyes -->
+  <circle cx="192" cy="210" r="32" fill="#383838"/>
+  <circle cx="320" cy="210" r="32" fill="#383838"/>
+  <!-- Eye shine -->
+  <circle cx="204" cy="197" r="11" fill="white"/>
+  <circle cx="332" cy="197" r="11" fill="white"/>
+
+  <!-- Blush cheeks -->
+  <ellipse cx="148" cy="256" rx="38" ry="24" fill="#ff7169" opacity="0.32"/>
+  <ellipse cx="364" cy="256" rx="38" ry="24" fill="#ff7169" opacity="0.32"/>
+
+  <!-- Smile -->
+  <path d="M172 276 Q256 340 340 276" stroke="#383838" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+  <!-- Paper lines -->
+  <rect x="124" y="348" width="148" height="14" rx="7" fill="#ddd5cc"/>
+  <rect x="124" y="382" width="200" height="14" rx="7" fill="#ddd5cc"/>
+  <rect x="124" y="416" width="120" height="14" rx="7" fill="#ddd5cc"/>
+</svg>
